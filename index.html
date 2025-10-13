@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kilombino[ṩtr] 𓅦丰</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .page-wrapper {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .sidebar-left {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .sidebar-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .side-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 220px;
+        }
+
+        .side-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .bbo-box {
+            background: linear-gradient(135deg, #f7931a 0%, #ff9500 100%);
+            border: none;
+        }
+
+        .bbo-box h3 {
+            color: white;
+            font-size: 16px;
+            margin-top: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .bbo-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .explorer-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .explorer-box h3,
+        .explorer-box p {
+            color: white;
+        }
+
+        .donations-box {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            border: none;
+        }
+
+        .donations-box h3,
+        .donations-box p {
+            color: white;
+        }
+
+        .side-box h3 {
+            font-size: 15px;
+            margin: 0 0 4px 0;
+            font-weight: 600;
+        }
+
+        .side-box p {
+            font-size: 13px;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 48px 40px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            border: 4px solid #667eea;
+            object-fit: cover;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .bio {
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-button {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 16px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .link-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1200px) {
+            .sidebar-left,
+            .sidebar-right {
+                position: static;
+                transform: none;
+                margin: 20px auto;
+            }
+
+            .page-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 32px 24px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+
+            .side-box {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Sidebar izquierdo: Barcelona Bitcoin Only Community -->
+        <aside class="sidebar-left">
+            <a href="https://bbo.kilombino.com" class="side-box bbo-box" target="_blank">
+                <img src="/img/bbo-logo.jpg" alt="BBO Community" class="bbo-logo" onerror="this.style.display='none'">
+                <h3>Barcelona Bitcoin Only Community</h3>
+            </a>
+        </aside>
+
+        <!-- Contenido central -->
+        <main class="container">
+            <img src="/img/kilombino.jpg" alt="Kilombino" class="profile-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22%3E%3Crect fill=%22%23667eea%22 width=%22150%22 height=%22150%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2260%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22%3EK%3C/text%3E%3C/svg%3E'">
+            
+            <h1>Kilombino[ṩtr] 𓅦丰</h1>
+            <p class="bio">Hola! Puedes contactarme en:</p>
+            
+            <div class="links">
+                <a href="#" class="link-button" onclick="copyNpub(event)">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    NOSTR - copiar npub
+                </a>
+                
+                <a href="https://t.me/Kilombino" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+                    </svg>
+                    Telegram
+                </a>
+                
+                <a href="https://simplex.chat/contact#/?v=1&smp=https://smp11.simplex.im/a#e8Oyqg9RDAuuQs9jA2hZmWm0dBFg8m5QMt4l0jWXwlw" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    SimpleX
+                </a>
+                
+                <a href="https://signal.me/#eu/FX4YtFxO6ZwgUvAbYZ4kIpGrP7gPvrEWB_hsEBi-MOFLF_B86_5OqbKSJWkNcSB9" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 9.343c-.141 5.859-3.094 8.203-7.562 8.203-1.5 0-2.906-.422-4.125-1.125l4.031-1.828c.844.375 1.734.609 2.625.609 2.719 0 4.641-1.641 4.734-5.25.047-1.781-.469-3.234-1.5-4.219-1.031-.984-2.438-1.547-4.078-1.594-3.375-.094-5.531 2.063-5.625 5.25-.047 1.594.469 2.859 1.5 3.703.375.328.844.563 1.359.703l-1.547 3.281c-1.5-.656-2.719-1.781-3.516-3.281C3.281 11.797 3 10.203 3 8.39 3 4.344 5.906 1.5 10.5 1.5c2.297 0 4.172.656 5.625 1.969 1.453 1.313 2.344 3.234 2.437 5.874z"/>
+                    </svg>
+                    Signal
+                </a>
+                
+                <a href="https://github.com/Kilombino" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    GitHub
+                </a>
+                
+                <a href="https://medium.com/@Kilombino" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
+                    </svg>
+                    Medium
+                </a>
+                
+                <a href="https://x.com/Kilombino_" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    X (Twitter)
+                </a>
+                
+                <a href="https://matrix.to/#/@kilombino:matrix.org" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M.632.55v22.9H2.28V24H0V0h2.28v.55zm7.043 7.26v1.157h.033c.309-.443.683-.784 1.117-1.024.433-.245.936-.365 1.5-.365.54 0 1.033.107 1.481.314.448.208.785.582 1.02 1.108.254-.374.6-.706 1.034-.992.434-.287.95-.43 1.546-.43.453 0 .872.056 1.26.167.388.11.716.286.993.53.276.245.489.559.646.951.152.392.23.863.23 1.417v5.728h-2.349V11.52c0-.286-.01-.559-.032-.812a1.755 1.755 0 0 0-.18-.66 1.106 1.106 0 0 0-.438-.448c-.194-.11-.457-.166-.785-.166-.332 0-.6.064-.803.189a1.38 1.38 0 0 0-.48.499 1.946 1.946 0 0 0-.231.696 5.56 5.56 0 0 0-.06.785v4.768h-2.35v-4.8c0-.254-.004-.503-.018-.752a2.074 2.074 0 0 0-.143-.688 1.052 1.052 0 0 0-.415-.503c-.194-.125-.476-.19-.854-.19-.111 0-.259.024-.439.074-.18.051-.36.143-.53.282-.171.138-.319.337-.439.595-.12.259-.18.6-.18 1.02v4.966H5.46V7.81zm15.693 15.64V.55H21.72V0H24v24h-2.28v-.55z"/>
+                    </svg>
+                    Matrix
+                </a>
+                
+                <a href="lightning:kilombino@kilombino.com" class="link-button" target="_blank">
+                    <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L4 12h6l-2 10 10-12h-6l4-8z"/>
+                    </svg>
+                    kilombino@kilombino.com
+                </a>
+            </div>
+            
+            <div class="footer">
+                <p>☢️ Barcelona Bitcoin Only Community member ☢️</p>
+            </div>
+        </main>
+
+        <!-- Sidebar derecho: Explorer y Donaciones -->
+        <aside class="sidebar-right">
+            <a href="https://explorer.kilombino.com" class="side-box explorer-box" target="_blank">
+                <h3>⚡ BTC RPC Explorer</h3>
+                <p>Explorador de bloques gratuito</p>
+            </a>
+            
+            <a href="https://btcpay.kilombino.com" class="side-box donations-box" target="_blank">
+                <h3>💰 Donar</h3>
+                <p>Apoya a Kilombino</p>
+            </a>
+        </aside>
+    </div>
+
+    <script>
+        function copyNpub(event) {
+            event.preventDefault();
+            const npub = 'npub1qqqqqqzs0udz0dpa93ra5thgycmcmwsqw5qave53ltdrd75nrptqv5h62x';
+            const button = event.currentTarget;
+            
+            if (!button) {
+                console.error('No se encontró el botón');
+                return;
+            }
+            
+            navigator.clipboard.writeText(npub).then(() => {
+                const originalText = button.innerHTML;
+                
+                // Cambiar el botón
+                button.innerHTML = '<svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> ¡Copiado!';
+                button.style.background = '#48bb78';
+                button.style.color = 'white';
+                button.style.borderColor = '#48bb78';
+                button.style.transform = 'scale(1.05)';
+                
+                // Crear notificación flotante
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #48bb78;
+                    color: white;
+                    padding: 16px 24px;
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                    z-index: 9999;
+                    font-weight: 600;
+                    font-size: 15px;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                notification.innerHTML = '✓ npub copiado al portapapeles';
+                
+                // Agregar animación CSS si no existe
+                if (!document.getElementById('notificationStyle')) {
+                    const style = document.createElement('style');
+                    style.id = 'notificationStyle';
+                    style.textContent = `
+                        @keyframes slideIn {
+                            from { transform: translateX(400px); opacity: 0; }
+                            to { transform: translateX(0); opacity: 1; }
+                        }
+                        @keyframes slideOut {
+                            from { transform: translateX(0); opacity: 1; }
+                            to { transform: translateX(400px); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                document.body.appendChild(notification);
+                
+                // Quitar notificación con animación
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease-in';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }, 2500);
+                
+                // Restaurar botón
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                    button.style.color = '';
+                    button.style.borderColor = '';
+                    button.style.transform = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+                alert('Error al copiar al portapapeles. Intenta copiar manualmente: ' + npub);
+            });
+        }
+    </script>
+</body>
+</html>
